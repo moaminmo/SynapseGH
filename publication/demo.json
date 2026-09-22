@@ -1,0 +1,66 @@
+{
+  "fixture": "Eight synthetic API paraphrases; real local model; no general quality claim",
+  "model": "nomic-embed-text-v1.5.Q4_K_M.gguf",
+  "model_sha256": "D4E388894E09CF3816E8B0896D81D265B55E7A9FFF9AB03FE8BF4EF5E11295AC",
+  "lexical_hits": 2,
+  "hybrid_hits": 8,
+  "total": 8,
+  "rows": [
+    {
+      "method": "BooleanDifference",
+      "query": "remove material occupied by another object",
+      "lexical_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: CreateFromLoft(...)\nRhino.Geometry.Geometry: BooleanDifference(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)"
+    },
+    {
+      "method": "CreateFromLoft",
+      "query": "connect a sequence of profiles into a skin",
+      "lexical_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: CreateFromLoft(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)\nRhino.Geometry.Geometry: MeshReduce(...)"
+    },
+    {
+      "method": "AreaMassProperties",
+      "query": "measure how much sheet material a shape needs",
+      "lexical_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: AreaMassProperties(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)\nRhino.Geometry.Geometry: CreateFromLoft(...)"
+    },
+    {
+      "method": "VolumeMassProperties",
+      "query": "find the capacity of a sealed vessel",
+      "lexical_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: ClosestPoint(...)\nRhino.Geometry.Geometry: AreaMassProperties(...)\nRhino.Geometry.Geometry: VolumeMassProperties(...)"
+    },
+    {
+      "method": "ClosestPoint",
+      "query": "project a position onto its nearest place along a path",
+      "lexical_hit_at_3": true,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: ClosestPoint(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)\nRhino.Geometry.Geometry: CreateFromLoft(...)"
+    },
+    {
+      "method": "CreateFilletEdges",
+      "query": "soften the corners of a box",
+      "lexical_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: ClosestPoint(...)\nRhino.Geometry.Geometry: CreateFilletEdges(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)"
+    },
+    {
+      "method": "CreateContourCurves",
+      "query": "produce stacked horizontal cross sections",
+      "lexical_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: CreateFromLoft(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)\nRhino.Geometry.Geometry: BooleanDifference(...)"
+    },
+    {
+      "method": "MeshReduce",
+      "query": "make a polygon model lighter while retaining its form",
+      "lexical_hit_at_3": false,
+      "hybrid_hit_at_3": true,
+      "context": "Retrieved API signatures (local Nomic embeddings \u002B lexical reciprocal-rank fusion; reference data):\nRhino.Geometry.Geometry: MeshReduce(...)\nRhino.Geometry.Geometry: CreateContourCurves(...)\nRhino.Geometry.Geometry: CreateFilletEdges(...)"
+    }
+  ]
+}

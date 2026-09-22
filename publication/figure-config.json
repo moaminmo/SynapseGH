@@ -1,0 +1,30 @@
+{
+  "title": "SynapseGH",
+  "headline": "Local models. Traceable API retrieval.",
+  "subtitle": "Actual Nomic GGUF inference on eight synthetic API paraphrases",
+  "accent": "#ff93b7",
+  "cards": [
+    [
+      "8 / 8",
+      "Target found in hybrid top three"
+    ],
+    [
+      "2 / 8",
+      "Lexical-only result on this fixture"
+    ],
+    [
+      "Offline",
+      "Local embedding and generation paths"
+    ]
+  ],
+  "summary": "The real local embedding fixture retrieves the target API among the top three results for all eight paraphrases; lexical search finds two. This is a small, published test corpus, not a general model-quality claim. Exact API intent is preserved during rank fusion.",
+  "features": [
+    "Local GGUF code drafting with review mode as the default.",
+    "SDK signatures combined with optional local Nomic embeddings and rank fusion.",
+    "RhinoCode execution with explicit language initialization and runtime-error reporting."
+  ],
+  "command": "$env:SYNAPSE_EVIDENCE_OUT = 'publication/demo.json'\ndotnet run --project integration/EmbeddingSmoke -c Release -- 'C:/models/nomic-embed-text-v1.5.Q4_K_M.gguf'",
+  "data": "demo.json",
+  "scope": "Eight synthetic queries; English embedding model. Optional execution has host permissions and does not establish geometric correctness. Weights are supplied separately.",
+  "post": "SynapseGH connects local language models to a review-first Rhino/Grasshopper workflow.\n\nThe implementation combines real SDK signatures, lexical retrieval and optional local Nomic embeddings. Rank fusion preserves exact API intent, and generated Python can be reviewed before optional RhinoCode execution.\n\nThe attached result comes from real GGUF inference on a published eight-query fixture: hybrid retrieval found the intended API in the top three for 8/8 queries, versus 2/8 for lexical search. The corpus and reproduction steps are included so the scope of that result is visible.\n\nA separate end-to-end check exercised generated arithmetic, analytical Rhino geometry and runtime-error reporting. This is local assistance with explicit execution boundaries—not a guarantee that arbitrary generated geometry is correct.\n\n#LocalAI #Rhino3D #Grasshopper3D #ResearchSoftware"
+}

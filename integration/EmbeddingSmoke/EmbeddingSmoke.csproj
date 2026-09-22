@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/SynapseGH/Core/Rag/LocalApiSearchEngine.cs" Link="LocalApiSearchEngine.cs" />
+    <Compile Include="../../src/SynapseGH/Core/Rag/LocalEmbeddingSearch.cs" Link="LocalEmbeddingSearch.cs" />
+    <PackageReference Include="LLamaSharp" Version="0.13.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.13.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+</Project>

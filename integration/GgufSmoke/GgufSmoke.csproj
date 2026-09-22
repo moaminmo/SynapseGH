@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/SynapseGH/Core/Llm/LocalLlmController.cs" Link="LocalLlmController.cs" />
+    <PackageReference Include="LLamaSharp" Version="0.13.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.13.0" />
+  </ItemGroup>
+</Project>

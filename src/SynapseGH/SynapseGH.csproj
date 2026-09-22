@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target net8.0-windows with modern stable Rhino 8.5+ SDK compatibility -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>AnyCPU</Platforms>
+    
+    <!-- Enable Windows Forms compilation so the compiler can resolve native Grasshopper 1 parent classes (like Control) -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+
+    <!-- Package metadata conforming to NuGet/McNeel standards -->
+    <AssemblyName>SynapseGH</AssemblyName>
+    <RootNamespace>SynapseGH</RootNamespace>
+    <TargetExt>.gha</TargetExt>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+
+    <!-- Suppress standard Rhino SDK NU1701 warnings to maintain a clean build output -->
+
+
+    <!-- Dynamically locate Rhino 9 or Rhino 8 installation path from Windows Registry (Registry64 view) -->
+    <RhinoInstallDir Condition="'$(RhinoInstallDir)' == ''">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\McNeel\Rhinoceros\9.0\Install', 'Path', null, RegistryView.Registry64))</RhinoInstallDir>
+    <RhinoInstallDir Condition="'$(RhinoInstallDir)' == ''">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\McNeel\Rhinoceros\8.0\Install', 'Path', null, RegistryView.Registry64))</RhinoInstallDir>
+    
+    <!-- Fallback default path if registry keys are empty -->
+    <RhinoInstallDir Condition="'$(RhinoInstallDir)' == ''">C:\Program Files\Rhino 8\System\</RhinoInstallDir>
+  </PropertyGroup>
+
+  <!-- Official Stable McNeel Grasshopper & Rhino 8.5+ SDK Developer References -->
+  <ItemGroup>
+    <PackageReference Include="RhinoCommon" Version="8.34.26223.11001" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Grasshopper" Version="8.34.26223.11001" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Required for handling Grasshopper 1.0 Bitmap icon resources natively on net8.0-windows -->
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Dynamic reference to the RhinoCode engine assembly using the resolved registry path -->
+  <ItemGroup>
+    <Reference Include="Rhino.Runtime.Code">
+      <HintPath>$(RhinoInstallDir)Rhino.Runtime.Code.dll</HintPath>
+      <Private>false</Private>
+      <!-- Rhino supplies this assembly and its private runtime dependency graph. -->
+      <ExternallyResolved>true</ExternallyResolved>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Local AI & Vector Database dependencies (Quantized Llama execution & ONNX RAG pipeline) -->
+  <ItemGroup>
+    <PackageReference Include="LLamaSharp" Version="0.13.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.13.0" />
+  </ItemGroup>
+
+  <!-- Custom MSBuild target to copy the built .gha plugin AND ALL NuGet DLL dependencies directly to the Grasshopper Libraries directory -->
+  <Target Name="CopyToLibraries" AfterTargets="Build" Condition="'$(DeployToGrasshopper)' == 'true'">
+    <Message Text="Deploying assembly and all dependency DLLs to Grasshopper Library directory..." Importance="high" />
+    <ItemGroup>
+      <!-- Grab the main .gha assembly along with all dependency DLLs required for offline inference -->
+      <MySourceFiles Include="$(OutputPath)*.gha;$(OutputPath)*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MySourceFiles)" 
+          DestinationFolder="$(AppData)\Grasshopper\Libraries\" 
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
+

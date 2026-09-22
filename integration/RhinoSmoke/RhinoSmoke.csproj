@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RhinoInstallDirectory Condition="'$(RhinoInstallDirectory)' == ''">C:/Program Files/Rhino 8</RhinoInstallDirectory></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/SynapseGH/Core/Llm/LocalLlmController.cs" Link="LocalLlmController.cs" />
+    <Compile Include="../../src/SynapseGH/Core/Agent/LocalPythonExecutor.cs" Link="LocalPythonExecutor.cs" />
+    <Reference Include="RhinoCommon"><HintPath>$(RhinoInstallDirectory)/System/RhinoCommon.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Rhino.Runtime.Code"><HintPath>$(RhinoInstallDirectory)/System/Rhino.Runtime.Code.dll</HintPath><Private>false</Private><ExternallyResolved>true</ExternallyResolved></Reference>
+    <PackageReference Include="LLamaSharp" Version="0.13.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.13.0" />
+  </ItemGroup>
+</Project>

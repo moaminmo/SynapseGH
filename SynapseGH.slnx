@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SynapseGH/SynapseGH.csproj" />
+  </Folder>
+</Solution>
