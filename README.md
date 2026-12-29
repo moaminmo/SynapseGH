@@ -1,85 +1,52 @@
 # SynapseGH
-<!-- publication-example -->
 
-![Local models. Traceable API retrieval.](publication/evidence.png)
+Grasshopper plugin for generating Rhino Python scripts with a locally supplied GGUF model. It combines selected-canvas context with API signatures reflected from the loaded RhinoCommon assembly, returning code in review mode by default with an opt-in execution toggle.
 
-The real local embedding fixture retrieves the target API among the top three results for all eight paraphrases; lexical search finds two. This is a small, published test corpus, not a general model-quality claim. Exact API intent is preserved during rank fusion.
+![Local Nomic embedding retrieval vs lexical search](publication/evidence.png)
 
-[Run this example](publication/README.md) · [Release scope](SOURCE-RELEASE.md) · [Introduction draft](publication/linkedin.md)
-
-## Implemented workflow
-
-- Local GGUF code drafting with review mode as the default.
-- SDK signatures combined with optional local Nomic embeddings and rank fusion.
-- RhinoCode execution with explicit language initialization and runtime-error reporting.
-
-<!-- /publication-example -->
-
-[Source release and practical use](SOURCE-RELEASE.md) · [Report a reproducible issue](CONTRIBUTING.md)
-
-
-**Research software · MIT · Source and validation available**
-
-Generate Rhino Python with a locally supplied GGUF model. The component combines selected-canvas context with API signatures retrieved from the loaded RhinoCommon assembly, then returns code for review or an explicitly enabled execution loop.
-
-[Quick start](#build-and-test) · [Implementation evidence](CLAIMS.md) · [Validation](VALIDATION.md) · [Contributing](CONTRIBUTING.md)
+On the [eight-paraphrase test corpus](publication/README.md), optional local Nomic embeddings with reciprocal-rank fusion place the target API in the top three for 8/8 queries compared to 2/8 for lexical search alone. Exact method intent is preserved during rank fusion.
 
 ## How it works
 
-Public methods of Curve, Brep, Mesh and Surface are indexed through reflection. Weighted keyword and synonym matching retrieves signatures that are inserted into the generation prompt. Model loading and inference share a semaphore. Changing the model path reloads the model. Generation runs in the background; completion and script invocation are dispatched to the Rhino UI thread.
+- **API indexing (`src/SynapseGH/Core/Rag/LocalApiSearchEngine.cs`):** Reflects public methods on `Curve`, `Brep`, `Mesh`, and `Surface` from RhinoCommon. Supports weighted keyword/synonym search, or hybrid search fused with cosine-ranked local Nomic Embed Text v1.5 GGUF embeddings when connected to the **Embedding Model (EM)** input.
+- **Inference lifecycle (`src/SynapseGH/Core/Llm/LocalLlmController.cs`):** Runs CPU inference on a background thread under a shared semaphore, reloading when the model path changes and dispatching completion back to the Rhino UI thread.
+- **Execution (`src/SynapseGH/Core/Agent/LocalPythonExecutor.cs`):** Defaults to review mode. When execution is explicitly enabled, runs Python through RhinoCode with explicit language initialization and reports runtime exceptions.
 
 ```mermaid
 flowchart LR
-    A["Prompt + canvas selection"]
-    B["Local SDK hybrid retrieval"]
-    C["GGUF generation on CPU"]
-    D["Review / opt-in execution"]
-    A --> B --> C --> D
+    A["Prompt + canvas selection"] --> B["Local SDK hybrid retrieval"]
+    B --> C["GGUF generation on CPU"]
+    C --> D["Review / opt-in execution"]
 ```
-
-## Optional semantic retrieval
-
-Connect a local Nomic Embed Text v1.5 GGUF to **Embedding Model (EM)** for cosine-ranked embeddings fused with lexical results. Blank retains lexical retrieval. [Reproduction and measured scope](integration/EmbeddingSmoke/README.md).
 
 ## Build and test
 
-Install .NET 8 and Rhino with `Rhino.Runtime.Code.dll` available.
+Requires .NET 8 and Rhino with `Rhino.Runtime.Code.dll` (model weights are not included):
 
 ```sh
 dotnet build src/SynapseGH/SynapseGH.csproj -c Release
 dotnet run --project tests/CoreChecks.csproj -c Release
 ```
 
-The build does not install the plugin automatically. For deliberate local deployment, use `-p:DeployToGrasshopper=true`; restart Rhino to load updated assemblies. Model weights are not included and have their own license terms.
+To copy the built assembly into Grasshopper's plugin directory, pass `-p:DeployToGrasshopper=true` and restart Rhino.
 
-## Implementation and evidence
+## Verification
 
-| Capability | Implementation | Verification |
+| Area | Source | Checks |
 |---|---|---|
-| Lexical API search | [Code](src/SynapseGH/Core/Rag/LocalApiSearchEngine.cs) | [Evidence](tests/Program.cs): Synonym ranking, empty query and result limit |
-| Real signatures in prompt context | [Code](src/SynapseGH/Core/Rag/LocalApiSearchEngine.cs) | [Evidence](tests/Program.cs): Reflection indexing and retrieved prompt content |
-| Model and component lifecycle | [Code](src/SynapseGH/Core/Llm/LocalLlmController.cs) | [Evidence](VALIDATION.md): Real GGUF and Rhino execution passed; see [integration checks](integration/README.md) |
-| Review and execution loop | [Code](src/SynapseGH/Core/Agent/LocalPythonExecutor.cs) | [Evidence](VALIDATION.md): Review by default; arithmetic, sphere volume and runtime-error checks passed |
+| Lexical API retrieval & prompt context | [`LocalApiSearchEngine.cs`](src/SynapseGH/Core/Rag/LocalApiSearchEngine.cs) | [`tests/Program.cs`](tests/Program.cs) |
+| Model lifecycle & RhinoCode execution | [`LocalLlmController.cs`](src/SynapseGH/Core/Llm/LocalLlmController.cs), [`LocalPythonExecutor.cs`](src/SynapseGH/Core/Agent/LocalPythonExecutor.cs) | [integration/](integration/README.md), [VALIDATION.md](VALIDATION.md) |
+| Optional embedding retrieval | [integration/EmbeddingSmoke/](integration/EmbeddingSmoke/README.md) | 8-paraphrase fixture |
 
-**Local validation:** 6 headless checks. Tests were run on Windows x64; this is a local result, not a remote CI badge. See [VALIDATION.md](VALIDATION.md) for commands and untested integration boundaries.
+See [CLAIMS.md](CLAIMS.md), [VALIDATION.md](VALIDATION.md), and [CHANGELOG.md](CHANGELOG.md) for details.
 
-## Scope and assumptions
+## Limitations
 
-CPU backend only in this distribution. Retrieval supports lexical search or optional local Nomic embeddings with reciprocal-rank fusion. The [embedding evaluation](integration/EmbeddingSmoke/README.md) covers eight paraphrases; broad model quality has not been established. Reflected signatures are .NET references, not guaranteed Python examples. A bounded real GGUF → Python → RhinoCode fixture passed; see [integration evidence](integration/README.md). Optional execution has the Rhino process permissions and no sandbox or rollback; cancellation cannot preempt a running native script. Success records completion without an exception and does not prove geometric correctness. Model files have their own licenses.
+- CPU inference backend only.
+- Reflected signatures are .NET declarations, not Python usage examples.
+- The 8-paraphrase fixture checks rank fusion behavior, not general model quality.
+- Opt-in script execution runs with Rhino's process permissions (no sandbox or rollback), and cancellation cannot preempt a running native script.
 
-## Method references
+## License
 
-[Rhino asynchronous scripting](https://developer.rhino3d.com/guides/scripting/advanced-async/)
-
-References identify underlying methods and platforms. They do not establish novelty or comparative superiority of this implementation.
-
-## Development
-
-Changes and validation are recorded in [CHANGELOG.md](CHANGELOG.md) and [CLAIMS.md](CLAIMS.md). Issues are most useful with a minimal input, expected output, actual output and environment versions. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Copyright Mohammad Amin Moradi. Distributed under the [MIT License](LICENSE).
-
-
-## Current source release
-
-[Current release checks](RELEASE_CHECK.md) - locally checked 22 September 2026; research source distribution.
+MIT License. See [LICENSE](LICENSE).

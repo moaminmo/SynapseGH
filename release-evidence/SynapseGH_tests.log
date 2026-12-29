@@ -1,3 +1,0 @@
-PASS: synonym retrieval, empty query, result limit (3 checks)
-PASS: reflection index and prompt integration (2 checks)
-PASS: exact method intent preserves BooleanDifference during hybrid fusion (1 check)

@@ -10,11 +10,10 @@
     "publication/evidence.png": "8b394b5fc87cc8703e63fa2963cc638dfc51cdb1e7c52ad304bb0377f4ceac2f",
     "publication/evidence.svg": "8e11221c551822f5ccece2079ec21078dd1878da807a58cf1ad3f078b7cc5fda",
     "publication/figure-config.json": "57d52dcef8304dee74556237b0a6c3164a87100b1900abfd355461cc362ea31b",
-    "publication/linkedin.md": "dd34ddbfac11329f1d860d4774e96eeba302ad0a948cb92488f59dbc302689cb",
-    "publication/README.md": "2a7355eb9f9eea6a123681f3002a94e33938a489eca600a0e51ecc587074d7dc",
-    "publication/render_figure.py": "8609bd6da6710eb3bc210c318c8f130a0704d7f047a7c7c426e27090a97bc871",
+    "publication/README.md": "9f03794fbd3043d1cdfcb1fe49c28d5cd5acfff209355883408a37f7ec66fcac",
+    "publication/render_figure.py": "27497e62149006087fe0fee12d9245a7971a6738038b0f406364bbb622f3dbd0",
     "publication/requirements.txt": "b0aff417d12e0c140fecc7a5a7f88545960a1d6550109fefdc49110e04189292",
-    "integration/EmbeddingSmoke/Program.cs": "e927c544148a1556f8457d34ac1ce44c7b8993ff61d6f6b79e77c088e59029b0",
-    "integration/EmbeddingSmoke/EmbeddingSmoke.csproj": "9109339bb4c4eff67135b70b92e628d190d753b4715c9334e146dcc21d091613"
+    "integration/EmbeddingSmoke/Program.cs": "32bdb9604cd03c180462b776c59b945905b606c09490dfc73af613550d854ff0",
+    "integration/EmbeddingSmoke/EmbeddingSmoke.csproj": "33302f30ff5947989927abed2a0608b2fcd7a070a93dc2accd0d3bd95a689694"
   }
 }

@@ -10,11 +10,9 @@ Added optional local Nomic embedding retrieval with reciprocal-rank fusion and a
 Fixed direct RhinoCode Python language initialization. Real GGUF generation, arithmetic, analytical sphere volume and runtime-error reporting passed. See [reproduction instructions](integration/README.md).
 
 
-## Unreleased — source release review, 2026-09-18
+## Unreleased — 2026-09-18
 
 Re-ran the available automated checks and reviewed implementation boundaries.
-
-Added a practical source-release guide, reproducible issue form and citation metadata; refreshed README navigation and evidence. See [SOURCE-RELEASE.md](SOURCE-RELEASE.md) for remaining acceptance gates.
 
 ## Unreleased — second review, 2026-09-16
 
